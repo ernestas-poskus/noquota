@@ -1,5 +1,10 @@
 # noquota
 
+[![CI](https://github.com/ernestas-poskus/noquota/actions/workflows/ci.yml/badge.svg)](https://github.com/ernestas-poskus/noquota/actions/workflows/ci.yml)
+[![Crates.io](https://img.shields.io/crates/v/noquota.svg)](https://crates.io/crates/noquota)
+[![Docs.rs](https://docs.rs/noquota/badge.svg)](https://docs.rs/noquota)
+[![License: MIT OR Apache-2.0](https://img.shields.io/crates/l/noquota.svg)](#license)
+
 noquota reports how much usage you have left on your AI coding subscriptions:
 Claude, Codex and Antigravity.
 
