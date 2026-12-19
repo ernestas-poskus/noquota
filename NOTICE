@@ -1,0 +1,18 @@
+noquota
+Copyright 2026 noquota contributors
+
+This product is a derivative work of Quota by Pink Pixel, licensed under the
+Apache License, Version 2.0. The original copyright and attribution notices are retained.
+
+Modifications made in noquota relative to Quota:
+
+- Removed the desktop app, the CLI, the VS Code extension, and the providers
+  other than Claude, Codex and Antigravity.
+- Removed the account manager and the OAuth login flow. noquota only reads
+  credentials that the provider CLIs already store locally, and never writes,
+  refreshes or rotates them on disk.
+- Replaced chrono with the time crate.
+- Upgraded HTTP access to reqwest 0.13.
+- Made the OS keyring access optional behind the `antigravity` feature.
+- Added the noquota typed public API, client, cache, pace projection, and the
+  noquota command line tool.
