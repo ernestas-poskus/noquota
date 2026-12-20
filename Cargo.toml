@@ -1,6 +1,6 @@
 [package]
 name = "noquota"
-version = "0.1.0"
+version = "0.2.0"
 description = "Typed session and weekly usage for Claude Code, Codex and Antigravity, read from local credentials without writing them."
 authors = ["noquota contributors"]
 license = "Apache-2.0"
