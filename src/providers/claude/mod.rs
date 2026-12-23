@@ -11,7 +11,7 @@ pub(crate) mod usage;
 
 pub(crate) async fn fetch(ctx: &Ctx<'_>) -> Result<Usage, Error> {
     let provider = Provider::Claude;
-    let creds = credentials::read_at(&ctx.home)
+    let creds = credentials::read_at(&ctx.home, ctx.home_overridden)
         .map_err(|(kind, message)| Error::new(provider, kind, message))?;
     if creds.is_expired_at_ms(clock::now_ms()) {
         return Err(Error::new(
@@ -34,5 +34,5 @@ pub(crate) async fn fetch(ctx: &Ctx<'_>) -> Result<Usage, Error> {
 }
 
 pub(crate) fn available(ctx: &Ctx<'_>) -> bool {
-    credentials::read_at(&ctx.home).is_ok()
+    credentials::read_at(&ctx.home, ctx.home_overridden).is_ok()
 }

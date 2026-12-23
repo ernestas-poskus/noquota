@@ -51,9 +51,21 @@ struct OauthBlock {
 }
 
 /// Read `<home>/.credentials.json`, falling back to the macOS Keychain when
-/// the file is absent or has no `claudeAiOauth` block (e.g. only `mcpOAuth`).
-pub(crate) fn read_at(home: &Path) -> Result<Credentials, (ErrorKind, String)> {
-    read_at_with_fallback(home, read_keychain)
+/// the file is absent or has no `claudeAiOauth` block (e.g. only `mcpOAuth`),
+/// unless `home_overridden` is true.
+pub(crate) fn read_at(
+    home: &Path,
+    home_overridden: bool,
+) -> Result<Credentials, (ErrorKind, String)> {
+    read_at_with_fallback(home, || {
+        if home_overridden {
+            return Err((
+                ErrorKind::NotSignedIn,
+                "no Claude Code credentials found".into(),
+            ));
+        }
+        read_keychain()
+    })
 }
 
 fn read_at_with_fallback(
